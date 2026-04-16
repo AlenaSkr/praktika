@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaperPremium — Бумажная эстетика</title>
+    <style>
+        :root {
+            --primary: #b799f0;
+            --primary-dark: #b799f0;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text-main); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* HEADER */
+        header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-wrapper { display: flex; align-items: center; justify-content: space-between; }
+        .logo { 
+    display: flex;
+    align-items: center;
+    margin-right: 60px; /* Регулируйте это значение для нужного отступа */
+    font-size: 1.5rem; 
+    font-weight: 700; 
+    color: var(--primary); 
+    letter-spacing: -1px; 
+}
+        
+        .main-nav { display: flex; gap: 3.5 rem; }
+        .main-nav a {
+    padding: 10px 5px;
+    font-weight: 500;
+    letter-spacing: 0.3px; /* Немного раздвигаем буквы для легкости */
+    position: relative;
+}
+
+.main-nav a:hover::after {
+    width: 100%;
+}
+
+.main-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: var(--transition);
+}
+
+.auth-block { 
+    margin-left: auto; 
+    display: flex; 
+    align-items: center; 
+    gap: 2.5rem; /* Расстояние между 'Войти' и 'Регистрация' */
+}
+
+        .auth-block { display: flex; align-items: center; gap: 1.5rem; }
+        .btn-lk { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 500; }
+        .btn-reg { 
+            background: var(--primary); 
+            color: white !important; 
+            padding: 10px 20px; 
+            border-radius: 8px; 
+            font-weight: 600; 
+        }
+        .btn-reg:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+        /* HERO SECTION (BANNER) */
+        .hero { padding: 40px 0; }
+        .hero-card {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-radius: 24px;
+            padding: 80px 60px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.2);
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 500px; }
+        .hero h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 1.5rem; font-weight: 800; }
+        .hero p { font-size: 1.1rem; opacity: 0.9; margin-bottom: 2rem; }
+        .hero-btn { 
+            background: var(--white); 
+            color: var(--primary); 
+            padding: 15px 35px; 
+            border-radius: 50px; 
+            font-weight: 700; 
+            display: inline-block; 
+        }
+
+        /* CATEGORIES */
+        .section-title { font-size: 2rem; margin-bottom: 2rem; font-weight: 700; }
+        .categories-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
+            gap: 25px; 
+            margin-bottom: 60px;
+        }
+        .cat-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid transparent;
+            text-align: center;
+        }
+        .cat-card:hover { 
+            transform: translateY(-10px); 
+            border-color: var(--primary);
+        }
+        .cat-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: inline-block;
+            transition: var(--transition);
+        }
+        .cat-card:hover .cat-icon { transform: scale(1.1); color: var(--accent); }
+        .cat-card h3 { margin-bottom: 10px; font-size: 1.25rem; }
+        .cat-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* REVIEWS */
+        .reviews { background: #f1f5f9; padding: 80px 0; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .review-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 16px;
+            position: relative;
+        }
+        .stars { color: var(--accent); margin-bottom: 15px; font-size: 0.8rem; }
+        .review-text { font-style: italic; color: var(--text-main); margin-bottom: 20px; font-size: 1rem; }
+        .author { display: flex; align-items: center; gap: 12px; }
+        .author-avatar { width: 45px; height: 45px; background: #e2e8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--primary); }
+        .author-info span { display: block; font-weight: 700; font-size: 0.9rem; }
+        .author-info small { color: var(--text-muted); font-size: 0.8rem; }
+
+        @media (max-width: 768px) {
+            .main-nav { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero-card { padding: 40px 30px; }
+            .logo-img {height: 45px;}
+        }
+        .logo-img {
+            height: 120px; /* Управляйте размером логотипа здесь */
+            width: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .logo:hover .logo-img {
+            transform: scale(1.05); /* Легкий эффект при наведении */
+        }
+
+@media (max-width: 1024px) {
+    .nav-wrapper {
+        flex-wrap: wrap; /* Позволяет элементам перепрыгивать на вторую строку, если тесно */
+        justify-content: center; /* Центрируем всё для баланса */
+        gap: 15px;
+    }
+
+    .logo {
+        margin-right: 0;
+        flex: 0 0 100%; /* Логотип занимает всю верхнюю строку */
+        display: flex;
+        justify-content: center;
+    }
+
+    .logo-img {
+        height: 50px; /* Уменьшаем лого, чтобы не занимал пол-экрана */
+    }
+
+    .main-nav {
+        gap: 1.5rem; /* Сужаем расстояние между ссылками */
+        justify-content: center;
+    }
+
+    .main-nav a {
+        font-size: 0.85rem; /* Уменьшаем шрифт */
+    }
+
+    .auth-block {
+        margin-left: 0; /* Отменяем прижатие к правому краю */
+        width: 100%; /* Блок входа тоже центрируем снизу */
+        justify-content: center;
+        border-top: 1px solid rgba(0,0,0,0.05);
+        padding-top: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-nav {
+        gap: 0.8rem; /* На совсем маленьких экранах (iPhone SE и т.д.) */
+    }
+    
+    .main-nav a {
+        font-size: 0.75rem;
+        letter-spacing: 0;
+    }
+
+    .auth-block {
+        gap: 10px;
+    }
+
+    .btn-reg {
+        padding: 8px 12px;
+        font-size: 0.75rem;
+    }
+}
+
+
+/* Стили слайдера */
+.slider-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+}
+
+.slide {
+    display: none; /* Скрываем все слайды по умолчанию */
+    animation: fade 0.8s ease-in-out;
+}
+
+.slide.active {
+    display: flex; /* Показываем только активный */
+}
+
+@keyframes fade {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+.slide-image {
+    position: absolute;
+    right: 60px;
+    font-size: 15rem;
+    opacity: 0.15;
+    color: white;
+}
+
+/* Кнопки */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    padding: 15px 20px;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    transition: var(--transition);
+}
+
+.slider-btn:hover { background: rgba(255, 255, 255, 0.4); }
+.prev { left: 20px; }
+.next { right: 20px; }
+
+/* Точки */
+.slider-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.dot.active { background: white; }
+
+@media (max-width: 768px) {
+    /* Отменяем скрытие навигации */
+    .main-nav { 
+        display: flex !important; 
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+        margin: 10px 0;
+    }}
+
+.zoom-container {
+  width: 400px;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 50%; /* Круглое окошко как линза */
+  cursor: zoom-in;
+}
+
+.zoom-container img {
+  transition: transform 0.5s ease;
+}
+
+.zoom-container:hover img {
+  transform: scale(2.5); /* Увеличение в 2.5 раза */
+}
+
+
+
+
+/* Основной контейнер на весь экран */
+.centered-container {
+    display: flex;
+    justify-content: center;
+    /* Убрали min-height: 100vh */
+    padding: 20px 0 50px; /* Отступы сверху и снизу вместо растягивания */
+    background-color: #ffffff;
+}
+
+/* Добавим стиль для заголовка, чтобы он не "прилипал" */
+.section-title {
+    margin-bottom: -10px; /* Уменьшаем отступ под заголовком */
+    color: #a972f5; /* Цвет как на скрине */
+    font-family: sans-serif;
+}
+
+/* Сетка для 4-х видео в ряд */
+.video-row {
+    display: grid;
+    /* Создает 4 колонки равной ширины */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px; /* Расстояние между карточками */
+    max-width: 1200px; /* Ограничиваем общую ширину ряда */
+    width: 100%;
+}
+
+.product-card {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card video {
+    width: 100%;
+    /* aspect-ratio заставляет все видео быть одного размера, 
+       даже если исходники разные */
+    aspect-ratio: 3 / 4; 
+    object-fit: cover;
+    display: block;
+}
+
+.product-card .info {
+    padding: 15px;
+    text-align: center;
+    font-family: sans-serif;
+    font-size: 0.9rem;
+    color: #333;
+    background: #fff;
+    border-top: 1px solid #f0f0f0;
+}
+
+/* Эффект при наведении */
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* Адаптивность: на мобилках по 1 или 2 в ряд */
+@media (max-width: 900px) {
+    .video-row { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 500px) {
+    .video-row { grid-template-columns: 1fr; }
+}
+
+.section-title { font-size: 2.5rem; margin-bottom: 1.5rem; text-align: center; font-weight: 700; color: #6d28d9;}
+    
+
+.palette-container { text-align: center; padding: 100px 0; overflow: hidden; }
+.paper-fan { 
+    position: relative; 
+    height: 300px; 
+    width: 200px; 
+    margin: 0 auto; 
+    cursor: pointer;
+}
+.sheet {
+    position: absolute;
+    width: 150px;
+    height: 250px;
+    bottom: 0;
+    left: 25px;
+    border-radius: 5px;
+    box-shadow: -2px 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    transform-origin: bottom center; /* Точка вращения снизу */
+}
+
+/* Цвета листов */
+.color-1 { background: #fdfcf0; z-index: 5; }
+.color-2 { background: #e6e2d3; z-index: 4; }
+.color-3 { background: #adaadc; z-index: 3; }
+.color-4 { background: #e7bcf1; z-index: 2; }
+.color-5 { background: #fac9fc; z-index: 1; }
+
+/* Эффект раскрытия при наведении */
+.paper-fan:hover .color-1 { transform: rotate(-20deg) translateX(-40px); }
+.paper-fan:hover .color-2 { transform: rotate(-10deg) translateX(-20px); }
+.paper-fan:hover .color-4 { transform: rotate(10deg) translateX(20px); }
+.paper-fan:hover .color-5 { transform: rotate(20deg) translateX(40px); }
+
+.palette-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+/* Листы декора слева */
+.decor-side { position: relative; width: 200px; height: 300px; }
+.static-sheet {
+    position: absolute;
+    width: 120px;
+    height: 180px;
+    background: #fff;
+    border: 1px solid #eee;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.05);
+}
+.s1 { transform: rotate(-15deg); left: 20px; top: 20px; z-index: 1; }
+.s2 { transform: rotate(-5deg); left: 50px; top: 50px; background: #fafafa; }
+
+/* Блок текста справа */
+.info-side {
+    width: 250px;
+    text-align: left;
+    border-left: 2px solid #6200ee;
+    padding-left: 20px;
+}
+
+#info-title { color: #6200ee; margin-top: 0; }
+#info-desc { color: #666; line-height: 1.5; }
+
+/* Веер из прошлого примера (адаптированный) */
+.paper-fan { position: relative; width: 200px; height: 300px; }
+.sheet {
+    position: absolute;
+    width: 140px;
+    height: 220px;
+    bottom: 40px;
+    cursor: pointer;
+    transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: bottom center;
+}
+
+/* --- АДАПТИВНОСТЬ --- */
+
+@media (max-width: 992px) {
+    .palette-layout {
+        gap: 40px;
+        padding: 40px 20px;
+    }
+    
+    .info-side {
+        width: 220px; /* Сужаем блок текста на планшетах */
+    }
+}
+
+@media (max-width: 768px) {
+    .palette-layout {
+        flex-direction: column; /* Выстраиваем элементы в колонку */
+        text-align: center;
+        gap: 30px;
+    }
+
+    /* Скрываем левый декор на телефонах, чтобы не занимал место */
+    .decor-side {
+        display: none; 
+    }
+
+    .paper-fan {
+        margin: 0 auto; /* Центрируем веер */
+        height: 280px;
+    }
+
+    .info-side {
+        width: 100%;
+        max-width: 400px;
+        border-left: none; /* Убираем линию слева */
+        border-top: 3px solid #6200ee; /* Добавляем линию сверху */
+        padding-left: 0;
+        padding-top: 20px;
+        text-align: center; /* Текст по центру */
+    }
+
+    /* Уменьшаем размах веера на маленьких экранах, чтобы не вылетал за края */
+    .paper-fan:hover .color-1 { transform: rotate(-15deg) translateX(-30px); }
+    .paper-fan:hover .color-2 { transform: rotate(-7deg) translateX(-15px); }
+    .paper-fan:hover .color-4 { transform: rotate(7deg) translateX(15px); }
+    .paper-fan:hover .color-5 { transform: rotate(15deg) translateX(30px); }
+}
+
+@media (max-width: 480px) {
+    .sheet {
+        width: 130px; /* Немного уменьшаем листы на самых маленьких телефонах */
+        height: 200px;
+    }
+    
+    .paper-fan {
+        height: 240px;
+        width: 130px;
+    }
+}
+
+/* Кнопка */
+.chat-trigger {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #2d3436;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    z-index: 1000;
+    transition: 0.3s;
+}
+
+.chat-trigger:hover { transform: translateY(-5px); }
+
+/* Окно чата */
+.chat-window {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    width: 320px;
+    background: #fffef5; /* Цвет кремовой бумаги */
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    box-shadow: 10px 10px 30px rgba(0,0,0,0.1);
+    display: none; /* Скрыто по умолчанию */
+    flex-direction: column;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.chat-header {
+    background: #f1f2f6;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.chat-messages {
+    height: 300px;
+    padding: 15px;
+    overflow-y: auto;
+    font-size: 0.9rem;
+}
+
+.msg {
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    max-width: 80%;
+}
+
+.msg.bot { background: #eee; align-self: flex-start; }
+.msg.user { background: #dcdde1; align-self: flex-end; margin-left: auto; }
+
+.chat-input {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #eee;
+}
+
+.chat-input input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+}
+/* Делаем основной курсор фиолетовым или оставляем стандартный */
+body {
+    cursor: default; /* Можно заменить на url('custom-cursor.png'), auto; */
+}
+
+/* Стили следующего элемента (линии/точки) */
+.cursor-follower {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background-color: #6200ee; /* Твой фирменный фиолетовый */
+    border-radius: 50%;
+    pointer-events: none; /* Чтобы курсор не мешал кликать по кнопкам */
+    z-index: 9999;
+    transition: transform 0.1s ease-out, opacity 0.3s ease;
+    box-shadow: 0 0 15px rgba(98, 0, 238, 0.5);
+}
+
+/* Эффект при наведении на ссылки и кнопки */
+.cursor-active {
+    transform: scale(3);
+    background-color: rgba(98, 0, 238, 0.2);
+    border: 1px solid #6200ee;
+}
+
+
+
+    </style>
+</head>
+<body>
+<div class="cursor-follower"></div>
+
+    <header>
+        <button class="mobile-menu-toggle" id="menuToggle">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+    
+    
+        
+        <div class="container nav-wrapper">
+            <a href="glav.html" class="logo">PAPER<span style="color:var(--text-muted)">PREMIUM</span></a>
+            <nav class="main-nav">
+                <a href="catalog.html">Каталог</a>
+                <a href="about.html">О фирме</a>
+                <a href="sprav.html">Справочник</a>
+            </nav>
+            <div class="auth-block">
+                <a href="#" class="btn-lk"><i class="fa-solid fa-circle-user"></i> Кабинет</a>
+                <a href="#" style="font-weight:600">Войти</a>
+                <a href="#" class="btn-reg">Регистрация</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-card">
+                <div class="hero-content">
+                    <h1>Бумага, которая вдохновляет</h1>
+                    <p>От повседневных офисных нужд до сложных полиграфических проектов. Качество, проверенное временем.</p>
+                    <a href="catalog.html" class="hero-btn">Перейти в каталог</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+        <h2 class="section-title">Анимированный веер цветов</h2>
+<section class="palette-layout">
+    <!-- Левая часть: Декор (пустое пространство) -->
+    <div class="decor-side">
+        <div class="static-sheet s1"></div>
+        <div class="static-sheet s2"></div>
+    </div>
+
+    <!-- Центральная часть: Веер -->
+    <div class="paper-fan">
+        <!-- ВАЖНО: Атрибуты data-title и data-text ОБЯЗАТЕЛЬНЫ -->
+        <div class="sheet color-1" data-title="Кремовый шелк" data-text="Плотность 250г/м². Идеально для свадебных приглашений."></div>
+        <div class="sheet color-2" data-title="Светлый беж" data-text="Фактурная поверхность. Подходит для тиснения фольгой."></div>
+        <div class="sheet color-3" data-title="Лавандовый лед" data-text="Дизайнерская бумага с легким перламутровым блеском."></div>
+        <div class="sheet color-4" data-title="Розовая пудра" data-text="Эко-линейка. Изготовлена из переработанного хлопка."></div>
+    </div>
+
+    <!-- Правая часть: Описание -->
+    <div class="info-side">
+        <div id="palette-info">
+            <h3 id="info-title">Выберите оттенок</h3>
+            <p id="info-desc">Наведите на лист, чтобы узнать больше о свойствах бумаги.</p>
+        </div>
+    </div>
+</section>
+
+
+
+<section class="container" style="padding-top: 60px;">
+    <h2 class="section-title">Направления</h2>
+    <div class="categories-grid">
+        
+        <!-- Офисная бумага -->
+        <a href="catalog.html" class="cat-card-link">
+            <div class="cat-card">
+                <i class="fa-solid fa-file-invoice cat-icon"></i>
+                <h3>Офисная бумага</h3>
+                <p>Классы A+, B и C для бесперебойной печати документов.</p>
+                <span class="cat-more">Перейти в раздел →</span>
+            </div>
+        </a>
+
+        <!-- Специальная -->
+        <a href="catalog.html" class="cat-card-link">
+            <div class="cat-card">
+                <i class="fa-solid fa-compass-drafting cat-icon"></i>
+                <h3>Специальная</h3>
+                <p>Техническая, чертежная и инженерная бумага в рулонах.</p>
+                <span class="cat-more">Перейти в раздел →</span>
+            </div>
+        </a>
+
+        <!-- Для творчества -->
+        <a href="catalog.html" class="cat-card-link">
+            <div class="cat-card">
+                <i class="fa-solid fa-palette cat-icon"></i>
+                <h3>Для творчества</h3>
+                <p>Цветной картон, крафт и бумага для художественных работ.</p>
+                <span class="cat-more">Перейти в раздел →</span>
+            </div>
+        </a>
+
+        <!-- Полиграфия -->
+        <a href="catalog.html" class="cat-card-link">
+            <div class="cat-card">
+                <i class="fa-solid fa-print cat-icon"></i>
+                <h3>Полиграфия</h3>
+                <p>Мелованная, дизайнерская и самоклеящаяся бумага.</p>
+                <span class="cat-more">Перейти в раздел →</span>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+    <section class="hero">
+    <div class="container">
+        <div class="slider-wrapper">
+            <!-- Слайд 1 -->
+            <div class="hero-card slide active" style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);">
+                <div class="hero-content">
+                    <h1>Бумага, которая вдохновляет</h1>
+                    <p>От повседневных офисных нужд до сложных полиграфических проектов. Качество, проверенное временем.</p>
+                    <a href="catalog.html" class="hero-btn">Перейти в каталог</a>
+                </div>
+                <div class="slide-image">
+                    <i class="fa-solid fa-file-lines"></i>
+                </div>
+            </div>
+
+            <!-- Слайд 2 -->
+            <div class="hero-card slide" style="background: linear-gradient(135deg, #6d28d9 0%, #b799f0 100%);">
+                <div class="hero-content">
+                    <h1>Творчество без границ</h1>
+                    <p>Огромный выбор дизайнерской и цветной бумаги для ваших самых смелых идей и хобби.</p>
+                    <a href="catalog.html" class="hero-btn">Выбрать для хобби</a>
+                </div>
+                <div class="slide-image">
+                    <i class="fa-solid fa-palette"></i>
+                </div>
+            </div>
+
+            <!-- Слайд 3 -->
+            <div class="hero-card slide" style="background: linear-gradient(135deg, #065f46 0%, #10b981 100%);">
+                <div class="hero-content">
+                    <h1>Оптовые поставки</h1>
+                    <p>Специальные цены для типографий и офисов. Бесплатная доставка при заказе от 10 000 ₽.</p>
+                    <a href="catalog.html" class="hero-btn">Узнать условия</a>
+                </div>
+                <div class="slide-image">
+                    <i class="fa-solid fa-truck-moving"></i>
+                </div>
+            </div>
+
+            <!-- Кнопки управления -->
+            <button class="slider-btn prev" onclick="changeSlide(-1)">&#10094;</button>
+            <button class="slider-btn next" onclick="changeSlide(1)">&#10095;</button>
+
+            <!-- Точки (индикаторы) -->
+            <div class="slider-dots">
+                <span class="dot active" onclick="currentSlide(0)"></span>
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<h2 class="section-title" style="text-align:center">Видео контент</h2>
+<div class="centered-container">
+  <div class="video-row">
+    
+    <!-- Карточка 1 -->
+    <div class="product-card">
+      <video autoplay muted loop playsinline>
+        <source src="img/video.mp4" type="video/mp4">
+      </video>
+      <div class="info">Процесс создания бумаги</div>
+    </div>
+
+    <!-- Карточка 2 -->
+    <div class="product-card">
+      <video autoplay muted loop playsinline>
+        <source src="img/video2.mp4" type="video/mp4">
+      </video>
+      <div class="info">Создание креативной и ручной бумаги</div>
+    </div>
+
+    <!-- Карточка 3 -->
+    <div class="product-card">
+      <video autoplay muted loop playsinline>
+        <source src="img/video3.mp4" type="video/mp4">
+      </video>
+      <div class="info">Идеи для поделок</div>
+    </div>
+
+    <!-- Карточка 4 -->
+    <div class="product-card">
+      <video autoplay muted loop playsinline>
+        <source src="img/video4.mp4" type="video/mp4">
+      </video>
+      <div class="info">Подготовка ваших заказов к отправке</div>
+    </div>
+
+  </div>
+</div>
+
+
+<section class="reviews">
+    <div class="container">
+        <h2 class="section-title" style="text-align:center">Отзывы экспертов</h2>
+        
+        <!-- Сетка: 2 колонки на десктопе, 1 колонка на мобильных -->
+        <div class="reviews-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px;">
+            
+            <!-- Отзыв 1 (Сверху слева) -->
+            <div class="review-card">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="review-text">«Самый широкий ассортимент дизайнерской бумаги. Работаем с ребятами уже три года, ни одного срыва поставки.»</p>
+                <div class="author">
+                    <div class="author-avatar">КД</div>
+                    <div class="author-info">
+                        <span>Константин Д.</span>
+                        <small>Арт-директор «PrintLab»</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Отзыв 2 (Сверху справа) -->
+            <div class="review-card">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="review-text">«Отличное качество офисной бумаги. Пыли в принтерах стало заметно меньше, техника служит дольше.»</p>
+                <div class="author">
+                    <div class="author-avatar">ОС</div>
+                    <div class="author-info">
+                        <span>Ольга Светлова</span>
+                        <small>Завхоз бизнес-центра</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Отзыв 3 (Снизу слева) -->
+            <div class="review-card">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="review-text">«Заказывали крупную партию инженерной бумаги. Порадовало, что рулоны были упакованы в защитную пленку — все доехало в идеале.»</p>
+                <div class="author">
+                    <div class="author-avatar">ДМ</div>
+                    <div class="author-info">
+                        <span>Дмитрий М.</span>
+                        <small>Руководитель бюро «ГеоПроект»</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Отзыв 4 (Снизу справа) -->
+            <div class="review-card">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                </div>
+                <p class="review-text">«Искала редкую бумагу с вкраплениями хлопка для приглашений. Нашла только здесь. Консультант помог с выбором. Спасибо!»</p>
+                <div class="author">
+                    <div class="author-avatar">ЕН</div>
+                    <div class="author-info">
+                        <span>Елена Николаева</span>
+                        <small>Свадебный декоратор</small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Кнопка вызова чата -->
+<div class="chat-trigger" onclick="toggleChat()">
+    <span class="chat-icon">✉</span>
+    <span class="chat-text">Задать вопрос</span>
+</div>
+
+<!-- Окно чата -->
+<div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+        <h4>Консультант по бумаге</h4>
+        <button onclick="toggleChat()">×</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+        <div class="msg bot">Здравствуйте! Какая категоря бумаги вас интересует?</div>
+    </div>
+    <div class="chat-input">
+        <input type="text" placeholder="Напишите сообщение..." id="userInput">
+        <button onclick="sendMessage()">➤</button>
+    </div>
+</div>
+
+<footer style="background: #ffffff; border-top: 1px solid #edf2f7; padding: 60px 0 30px 0; color: var(--text-main);">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px;">
+            
+            <!-- Колонка 1: О компании -->
+            <div>
+                <h4 style="margin-bottom: 20px; color: var(--primary);">PAPERPREMIUM</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+                    Ваш надежный поставщик бумажной продукции с 2015 года. Обеспечиваем качественными материалами офисы, типографии и творческие мастерские.
+                </p>
+            </div>
+
+            <!-- Колонка 2: Навигация -->
+            <div>
+                <h4 style="margin-bottom: 20px;">Навигация</h4>
+                <ul style="display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem;">
+                    <li><a href="catalog.html" style="color: var(--text-muted); hover: color: var(--primary);">Каталог продукции</a></li>
+                    <li><a href="about.html" style="color: var(--text-muted);">О фирме</a></li>
+                    <li><a href="sprav.html" style="color: var(--text-muted);">Справочная информация</a></li>
+                    <li><a href="#" style="color: var(--text-muted);">Личный кабинет</a></li>
+                </ul>
+            </div>
+
+            <!-- Колонка 3: Контакты -->
+            <div>
+                <h4 style="margin-bottom: 20px;">Контакты</h4>
+                <ul style="display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem; color: var(--text-muted);">
+                    <li style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fa-solid fa-phone" style="color: var(--primary);"></i>
+                        8 (999) 888-00-00
+                    </li>
+                    <li style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fa-solid fa-envelope" style="color: var(--primary);"></i>
+                        info@company.ru (общая), 
+                        sales@company.ru (для заказов)
+
+                    </li>
+                    <li style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fa-solid fa-clock" style="color: var(--primary);"></i>
+                        График работы офиса: с 9:00 до 20:00
+                        График приема заказов: с 9:00 до 19:00
+
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Колонка 4: Адрес -->
+            <div>
+                <h4 style="margin-bottom: 20px;">Адресa</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; display: flex; align-items: flex-start; gap: 10px;">
+                    <i class="fa-solid fa-location-dot" style="color: var(--primary); margin-top: 5px;"></i>
+                    Адрес центрального офиса: г. Орехово-Зуево, улица Ленина 88, офис 8
+                    Адрес склада (самовывоз): г. Орехово-Зуево, улица Ленина 99, склад 1
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Нижняя плашка -->
+        <div style="border-top: 1px solid #edf2f7; pt: 30px; padding-top: 30px; text-align: center; font-size: 0.8rem; color: var(--text-muted);">
+            <p>&copy; 2026 PaperPremium — Все права защищены.</p>
+        </div>
+    </div>
+</footer>
+<script>
+    let slideIndex = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+
+    function showSlides(n) {
+        if (n >= slides.length) slideIndex = 0;
+        if (n < 0) slideIndex = slides.length - 1;
+        
+        slides.forEach(s => s.classList.remove('active'));
+        dots.forEach(d => d.classList.remove('active'));
+        
+        slides[slideIndex].classList.add('active');
+        dots[slideIndex].classList.add('active');
+    }
+
+    function changeSlide(n) {
+        showSlides(slideIndex += n);
+    }
+
+    function currentSlide(n) {
+        showSlides(slideIndex = n);
+    }
+
+    // Автопереключение каждые 5 секунд
+    setInterval(() => changeSlide(1), 5000);
+
+    // Простая логика переключения
+    const range = document.getElementById('paperRange');
+    const img = document.getElementById('paperImg');
+    const desc = document.getElementById('paperDesc');
+
+    const data = {
+    1: { src: 'paper-thin.png', text: '80 г/м² — Легкая и гибкая' },
+    2: { src: 'paper-medium.png', text: '160 г/м² — Плотная, для презентаций' },
+    3: { src: 'paper-thick.png', text: '300 г/м² — Жесткий картон' }
+    };
+
+    range.oninput = function() {
+    img.src = data[this.value].src;
+    desc.innerText = data[this.value].text;
+    };
+
+// Ждем полной загрузки страницы
+window.onload = function() {
+    const sheets = document.querySelectorAll('.sheet');
+    const titleBox = document.getElementById('info-title');
+    const descBox = document.getElementById('info-desc');
+
+    console.log("Скрипт запущен. Найдено листов:", sheets.length); // Проверка в консоли (F12)
+
+    sheets.forEach(sheet => {
+        sheet.onmouseenter = function() {
+            const title = this.getAttribute('data-title');
+            const desc = this.getAttribute('data-text');
+            
+            console.log("Навели на:", title); // Увидите в консоли при наведении
+
+            // Плавное обновление текста
+            titleBox.style.opacity = 0;
+            descBox.style.opacity = 0;
+            
+            setTimeout(() => {
+                titleBox.innerText = title;
+                descBox.innerText = desc;
+                titleBox.style.opacity = 1;
+                descBox.style.opacity = 1;
+            }, 150);
+        };
+    });
+};
+
+function toggleChat() {
+    const chat = document.getElementById('chatWindow');
+    chat.style.display = (chat.style.display === 'flex') ? 'none' : 'flex';
+}
+
+function sendMessage() {
+    const input = document.getElementById('userInput');
+    const msgContainer = document.getElementById('chatMessages');
+    
+    if (input.value.trim() !== "") {
+        // Добавляем сообщение пользователя
+        msgContainer.innerHTML += `<div class="msg user">${input.value}</div>`;
+        input.value = "";
+        
+        // Имитация ответа через секунду
+        setTimeout(() => {
+            msgContainer.innerHTML += `<div class="msg bot">Минутку, уточняю наличие на складе...</div>`;
+            msgContainer.scrollTop = msgContainer.scrollHeight;
+        }, 1000);
+                // Имитация ответа через секунду
+        setTimeout(() => {
+            msgContainer.innerHTML += `<div class="msg bot">Есть в наличие, можете перейти в каталог и приступить к заказу</div>`;
+            msgContainer.scrollTop = msgContainer.scrollHeight;
+        }, 1800);
+    }
+}
+
+
+</script>
+<script>
+    const follower = document.querySelector('.cursor-follower');
+    
+    // Движение хвоста за курсором
+    document.addEventListener('mousemove', (e) => {
+        // Используем requestAnimationFrame для плавной работы без тормозов
+        requestAnimationFrame(() => {
+            follower.style.left = e.clientX + 'px';
+            follower.style.top = e.clientY + 'px';
+        });
+    });
+
+    // Реакция на активные элементы (кнопки, листы бумаги)
+    const activeElements = document.querySelectorAll('a, button, .sheet, .product-card');
+    
+    activeElements.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            follower.classList.add('cursor-active');
+        });
+        el.addEventListener('mouseleave', () => {
+            follower.classList.remove('cursor-active');
+        });
+    });
+</script>
+
+<script>
+// Функция запустится только когда всё загрузится
+window.addEventListener('load', function() {
+    const sheets = document.querySelectorAll('.sheet');
+    const titleBox = document.querySelector('#info-title');
+    const descBox = document.querySelector('#info-desc');
+
+    if (!titleBox || !descBox) {
+        console.error("Ошибка: Не найдены блоки для текста! Проверьте ID в HTML.");
+        return;
+    }
+
+    sheets.forEach(sheet => {
+        sheet.addEventListener('mouseenter', function() {
+            const title = this.getAttribute('data-title');
+            const desc = this.getAttribute('data-text');
+
+            if (title && desc) {
+                // Сначала делаем текст прозрачным
+                titleBox.style.opacity = '0';
+                descBox.style.opacity = '0';
+
+                // Через 200мс меняем текст и проявляем
+                setTimeout(() => {
+                    titleBox.textContent = title;
+                    descBox.textContent = desc;
+                    titleBox.style.opacity = '1';
+                    descBox.style.opacity = '1';
+                }, 200);
+            }
+        });
+    });
+});
+</script>
+
+</body>
+</html>
